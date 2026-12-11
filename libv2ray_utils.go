@@ -59,7 +59,7 @@ func (x *CoreController) MeasureDelay(url string) (int64, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
 	defer cancel()
 
-	return measureInstDelay(ctx, x.coreInstance, url)
+	return measureInstDelay(ctx, x.coreInstance, url, 12*time.Second)
 }
 
 // MeasureOutboundDelay measures the outbound delay for a given configuration and URL
@@ -89,11 +89,22 @@ func MeasureOutboundDelay(ConfigureFileContent string, url string) (int64, error
 		return -1, fmt.Errorf("startup failed: %w", err)
 	}
 	defer inst.Close()
-	return measureInstDelay(context.Background(), inst, url)
+	// TAPTAP-FORK (fix23): a MasterDnsVPN outbound is a DNS tunnel
+	// whose startup (MTU tests + session init, pre-warmed at core
+	// creation) can exceed the usual 12s on mobile networks, so the
+	// delay test timed out before a session was even established.
+	// Give masterdns configs 45s; every other protocol keeps 12s.
+	timeout := 12 * time.Second
+	if strings.Contains(ConfigureFileContent, `"masterdns"`) {
+		timeout = 45 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	return measureInstDelay(ctx, inst, url, timeout)
 }
 
 // measureInstDelay measures the delay for an instance to a given URL
-func measureInstDelay(ctx context.Context, inst *core.Instance, url string) (int64, error) {
+func measureInstDelay(ctx context.Context, inst *core.Instance, url string, timeout time.Duration) (int64, error) {
 	if inst == nil {
 		return -1, errors.New("core instance is nil")
 	}
@@ -116,7 +127,7 @@ func measureInstDelay(ctx context.Context, inst *core.Instance, url string) (int
 
 	client := &http.Client{
 		Transport: tr,
-		Timeout:   12 * time.Second,
+		Timeout:   timeout,
 	}
 
 	var minDuration int64 = -1
