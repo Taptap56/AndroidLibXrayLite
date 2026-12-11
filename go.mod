@@ -72,4 +72,4 @@ require (
 // TODO(parent): pin the real pseudo-version after pushing
 // Taptap56/xray-core: cd AndroidLibXrayLite && go get
 // github.com/Taptap56/xray-core@<commit> && go mod tidy
-replace github.com/xtls/xray-core => github.com/Taptap56/xray-core v0.0.0-20261211065429-643ba599b963
+replace github.com/xtls/xray-core => github.com/Taptap56/xray-core v0.0.0-20261211175507-75e438960afb
