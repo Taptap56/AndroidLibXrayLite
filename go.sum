@@ -1,7 +1,7 @@
 cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
-github.com/Taptap56/xray-core v0.0.0-20261213193925-9425b9484206 h1:eVfYoJtiiKThQ/qQ5Fe/f7+lyJRCN3UKdShE6N/I0AI=
-github.com/Taptap56/xray-core v0.0.0-20261213193925-9425b9484206/go.mod h1:kHCEHkg366hfqcSdkzMg359qfxGTEsjx3u/YZW9jnXY=
+github.com/Taptap56/xray-core v0.0.0-20261214000933-ade173bfacd5 h1:XUpWVOsL/tWl748iKjVqHLcLXSAjPwgfuVVRTBIlIBo=
+github.com/Taptap56/xray-core v0.0.0-20261214000933-ade173bfacd5/go.mod h1:P34h0dF6jtSKZp7yqVaEbzuaBY8PMoy6yTXtWgEiAFg=
 github.com/andybalholm/brotli v1.2.3 h1:8H1qwOkl2LPfjf3YezB90JnCliZb6SInJ/OJkEbA5NQ=
 github.com/andybalholm/brotli v1.2.3/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
 github.com/apernet/quic-go v0.61.1-0.20260806010916-184d081eef3e h1:5mgtR5gwIgBKMiGI1QdXldZZ+SNor06Nbu1wCBulQBg=
@@ -115,8 +115,6 @@ github.com/vishvananda/netns v0.0.5 h1:DfiHV+j8bA32MFM7bfEunvT8IAqQ/NzSJHtcmW5zd
 github.com/vishvananda/netns v0.0.5/go.mod h1:SpkAiCQRtJ6TvvxPnOSyH3BMl6unz3xZlaprSwhNNJM=
 github.com/wlynxg/anet v0.0.5 h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=
 github.com/wlynxg/anet v0.0.5/go.mod h1:eay5PRQr7fIVAMbTbchTnO9gG65Hg/uYGdc7mguHxoA=
-github.com/xtaci/kcp-go/v5 v5.6.21 h1:ypEakZSFGFAY9P0PYNylUVSftbTFQCKGKaR0H20q6sM=
-github.com/xtaci/kcp-go/v5 v5.6.21/go.mod h1:LDL3AzFyG+7G9q0+h0X5UfJ9xhjWTgSMTDz40IqCoTk=
 github.com/xtaci/lossyconn v0.0.0-20190602105132-8df528c0c9ae h1:J0GxkO96kL4WF+AIT3M4mfUVinOCPgf2uUWYFUzN0sM=
 github.com/xtaci/lossyconn v0.0.0-20190602105132-8df528c0c9ae/go.mod h1:gXtu8J62kEgmN++bm9BVICuT/e8yiLI2KFobd/TRFsE=
 github.com/xtaci/smux v1.5.34 h1:OUA9JaDFHJDT8ZT3ebwLWPAgEfE6sWo2LaTy3anXqwg=
