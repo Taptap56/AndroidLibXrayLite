@@ -1,9 +1,7 @@
 cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
-github.com/Taptap56/xray-core v0.0.0-20261214000933-ade173bfacd5 h1:XUpWVOsL/tWl748iKjVqHLcLXSAjPwgfuVVRTBIlIBo=
-github.com/Taptap56/xray-core v0.0.0-20261214000933-ade173bfacd5/go.mod h1:P34h0dF6jtSKZp7yqVaEbzuaBY8PMoy6yTXtWgEiAFg=
-github.com/Taptap56/xray-core v0.0.0-20261214104447-bda61959905b h1:CjABA9+epMIjSh6XN0h0sCh+HiarsbEJF4RU8zD0Kz0=
-github.com/Taptap56/xray-core v0.0.0-20261214104447-bda61959905b/go.mod h1:P34h0dF6jtSKZp7yqVaEbzuaBY8PMoy6yTXtWgEiAFg=
+github.com/Taptap56/xray-core v0.0.0-20261214125712-f415cfe70647 h1:HMwUUlZfx+KoLucK0wEbcGCwBXtxLANUIjsNNaYw0Uc=
+github.com/Taptap56/xray-core v0.0.0-20261214125712-f415cfe70647/go.mod h1:P34h0dF6jtSKZp7yqVaEbzuaBY8PMoy6yTXtWgEiAFg=
 github.com/andybalholm/brotli v1.2.3 h1:8H1qwOkl2LPfjf3YezB90JnCliZb6SInJ/OJkEbA5NQ=
 github.com/andybalholm/brotli v1.2.3/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
 github.com/apernet/quic-go v0.61.1-0.20260806010916-184d081eef3e h1:5mgtR5gwIgBKMiGI1QdXldZZ+SNor06Nbu1wCBulQBg=
