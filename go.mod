@@ -9,10 +9,14 @@ require (
 )
 
 require (
+	github.com/RyuaNerin/go-krypto v1.3.0 // indirect
+	github.com/amnezia-vpn/amneziawg-go v1.0.4 // indirect
+	github.com/anchore/go-lzo v0.1.0 // indirect
 	github.com/andybalholm/brotli v1.2.3 // indirect
+	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/flynn/noise v1.0.0 // indirect
 	github.com/ghodss/yaml v1.0.1-0.20220118164431-d8423dcdf344 // indirect
-	github.com/google/btree v1.1.3 // indirect
+	github.com/google/certificate-transparency-go v1.3.2 // indirect
 	github.com/google/gopacket v1.1.19 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/gorilla/websocket v1.5.3 // indirect
@@ -28,6 +32,7 @@ require (
 	github.com/libp2p/go-netroute v0.2.1 // indirect
 	github.com/miekg/dns v1.1.73 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect
+	github.com/pierrec/lz4/v4 v4.1.21 // indirect
 	github.com/pion/dtls/v3 v3.1.5 // indirect
 	github.com/pion/logging v0.2.4 // indirect
 	github.com/pion/stun/v3 v3.1.7 // indirect
@@ -38,8 +43,11 @@ require (
 	github.com/refraction-networking/utls v1.8.3-0.20260301010127-aa6edf4b11af // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
+	github.com/sagernet/sing v0.8.12-0.20260702081104-2ded2af32d3d // indirect
+	github.com/sagernet/sing-openvpn v0.1.0 // indirect
 	github.com/templexxx/cpu v0.1.1 // indirect
 	github.com/templexxx/xorsimd v0.4.3 // indirect
+	github.com/tevino/abool v1.2.0 // indirect
 	github.com/tjfoc/gmsm v1.4.1 // indirect
 	github.com/vishvananda/netlink v1.3.1 // indirect
 	github.com/vishvananda/netns v0.0.5 // indirect
@@ -48,6 +56,7 @@ require (
 	github.com/xtaci/smux v1.5.34 // indirect
 	github.com/xtls/reality v0.0.0-20261014101318-83f621788ca8 // indirect
 	github.com/yuin/gopher-lua v1.1.2 // indirect
+	go.uber.org/atomic v1.11.0 // indirect
 	go.uber.org/mock v0.6.0 // indirect
 	go4.org/netipx v0.0.0-20231129151722-fdeea329fbba // indirect
 	golang.org/x/crypto v0.58.0 // indirect
@@ -72,7 +81,7 @@ require (
 // TODO(parent): pin the real pseudo-version after pushing
 // Taptap56/xray-core: cd AndroidLibXrayLite && go get
 // github.com/Taptap56/xray-core@<commit> && go mod tidy
-replace github.com/xtls/xray-core => github.com/Taptap56/xray-core v0.0.0-20261214125712-f415cfe70647
+replace github.com/xtls/xray-core => github.com/Taptap56/xray-core v0.0.0-20261214221042-4fa8c9e99bce
 
 // TAPTAP: kcp-go fork with SetEarlyRetransmit (see third_party/kcp-go/TAPTAP-FORK.md).
 // Must live here too: replace directives of dependencies are ignored.
