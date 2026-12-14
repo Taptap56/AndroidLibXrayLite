@@ -72,7 +72,7 @@ require (
 // TODO(parent): pin the real pseudo-version after pushing
 // Taptap56/xray-core: cd AndroidLibXrayLite && go get
 // github.com/Taptap56/xray-core@<commit> && go mod tidy
-replace github.com/xtls/xray-core => github.com/Taptap56/xray-core v0.0.0-20261214000933-ade173bfacd5
+replace github.com/xtls/xray-core => github.com/Taptap56/xray-core v0.0.0-20261214104447-bda61959905b
 
 // TAPTAP: kcp-go fork with SetEarlyRetransmit (see third_party/kcp-go/TAPTAP-FORK.md).
 // Must live here too: replace directives of dependencies are ignored.
