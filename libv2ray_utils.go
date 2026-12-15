@@ -94,9 +94,18 @@ func MeasureOutboundDelay(ConfigureFileContent string, url string) (int64, error
 	// creation) can exceed the usual 12s on mobile networks, so the
 	// delay test timed out before a session was even established.
 	// Give masterdns configs 45s; every other protocol keeps 12s.
+	// TAPTAP (Hy2+DNSTT r3, 2026-12-15): a Hysteria2 outbound over
+	// a DNSTT dialerProxy pays a fresh DNSTT session handshake
+	// (~6-7s on XL) plus the QUIC handshake inside this same
+	// budget, so the list delay test ("ping") often never came
+	// out after a Speedtest even though the entry connects.
+	// Give hysteria+dnstt configs 30s.
 	timeout := 12 * time.Second
 	if strings.Contains(ConfigureFileContent, `"masterdns"`) {
 		timeout = 45 * time.Second
+	} else if strings.Contains(ConfigureFileContent, `"hysteria"`) &&
+		strings.Contains(ConfigureFileContent, `"dnstt"`) {
+		timeout = 30 * time.Second
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
@@ -113,8 +122,17 @@ func measureInstDelay(ctx context.Context, inst *core.Instance, url string, time
 		url = "https://www.google.com/generate_204"
 	}
 
+	// The TLS handshake to the test URL only starts after the
+	// outbound dial returns; on tunnel entries (masterdns,
+	// Hysteria2+DNSTT) that dial itself can take most of the
+	// budget, so a fixed 6s TLS cap killed otherwise-healthy
+	// tests. Long-budget entries get a 20s TLS cap instead.
+	tlsHandshakeTimeout := 6 * time.Second
+	if timeout > 12*time.Second {
+		tlsHandshakeTimeout = 20 * time.Second
+	}
 	tr := &http.Transport{
-		TLSHandshakeTimeout: 6 * time.Second,
+		TLSHandshakeTimeout: tlsHandshakeTimeout,
 		DisableKeepAlives:   false,
 		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
 			dest, err := corenet.ParseDestination(fmt.Sprintf("%s:%s", network, addr))
